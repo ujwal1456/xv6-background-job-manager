@@ -1,12 +1,12 @@
-# ⚙️ xv6 Background Job Control System
+# xv6 Background Job Control System
 
-## 📖 Overview
+## Overview
 
 This project enhances the xv6 teaching operating system by adding a complete background job control subsystem. It enables users to execute and manage processes independently of the terminal, similar to job control features found in Unix-like systems.
 
 ---
 
-## 🚀 Features
+## Features
 
 * Execute processes in the background without blocking the shell
 * Track job states (Running, Stopped, Exited)
@@ -17,16 +17,16 @@ This project enhances the xv6 teaching operating system by adding a complete bac
 
 ---
 
-## ⚡ Setup & Execution
+## Setup & Execution
 
-### 🔧 Build the system
+### Build the system
 
 ```bash
 make clean
 make
 ```
 
-### ▶️ Run xv6
+### Run xv6
 
 ```bash
 make qemu-nox
@@ -34,7 +34,7 @@ make qemu-nox
 
 ---
 
-## 🧑‍💻 Command Reference
+## Command Reference
 
 | Command                     | Description                           |
 | --------------------------- | ------------------------------------- |
@@ -49,7 +49,7 @@ make qemu-nox
 
 ---
 
-## 🧪 Example Usage
+## Example Usage
 
 ```bash
 $ runbg testbg 400
@@ -68,7 +68,7 @@ Process resumed
 
 ---
 
-## 🏗️ Architecture Overview
+## Architecture Overview
 
 ```
 User Commands (runbg / jobs / jobctl)
@@ -82,7 +82,7 @@ Scheduler (controls execution flow)
 
 ---
 
-## 🔧 System-Level Enhancements
+## System-Level Enhancements
 
 ### Kernel Changes
 
@@ -100,7 +100,7 @@ Scheduler (controls execution flow)
 
 ---
 
-## 📂 Key Files Modified
+## Key Files Modified
 
 | File                    | Purpose                  |
 | ----------------------- | ------------------------ |
@@ -115,7 +115,7 @@ Scheduler (controls execution flow)
 
 ---
 
-## 👨‍💻 My Contribution
+## My Contribution
 
 * Designed and implemented user-space command-line utilities (`runbg`, `jobs`, `jobctl`) to interact with kernel-level job management
 * Developed process execution workflow using `fork()` and `exec()` to support non-blocking background jobs
@@ -125,7 +125,7 @@ Scheduler (controls execution flow)
 
 ---
 
-## 🧠 Key Learnings
+## Key Learnings
 
 * Practical understanding of process lifecycle management
 * Implementation of system calls and kernel-user communication
@@ -135,6 +135,6 @@ Scheduler (controls execution flow)
 
 ---
 
-## 📌 Summary
+## Summary
 
 This project demonstrates hands-on experience with operating system internals, including kernel modification, process control, and system-level programming using C.
