@@ -1,0 +1,155 @@
+# ============================================================
+# xv6 Background Job Manager - Demo Commands
+# ============================================================
+# Copy and paste these commands into xv6 after booting
+# to test the background job management system
+# ============================================================
+
+# ============================================================
+# SECTION 1: Basic Background Job Execution
+# ============================================================
+
+# Start a simple background job (no auto-restart)
+runbg testbg 50
+
+# List all background jobs
+jobs
+
+# Wait a bit and check again
+sleep 300
+jobs
+
+# ============================================================
+# SECTION 2: Background Job with Auto-Restart
+# ============================================================
+
+# Start a background job with auto-restart enabled
+runbg -r testbg 100
+
+# List jobs - note the AutoRestart flag is 1
+jobs
+
+# The job will run for a while, then exit
+# Let it run for a bit
+sleep 500
+jobs
+
+# ============================================================
+# SECTION 3: Job Control - Enable/Disable Auto-Restart
+# ============================================================
+
+# Start a job without auto-restart
+runbg testbg 100
+
+# Get the PID from jobs command
+jobs
+
+# Enable auto-restart for the job (replace <PID> with actual PID)
+jobctl enable <PID>
+
+# Verify it's enabled
+jobs
+
+# Disable auto-restart
+jobctl disable <PID>
+
+# Verify it's disabled
+jobs
+
+# ============================================================
+# SECTION 4: Multiple Background Jobs
+# ============================================================
+
+# Start multiple background jobs
+runbg testbg 50
+runbg -r testbg 60
+runbg testbg 40
+
+# List all jobs - you should see 3 jobs
+jobs
+
+# ============================================================
+# SECTION 5: Killing Background Jobs
+# ============================================================
+
+# Start a background job
+runbg testbg 200
+
+# Get the PID
+jobs
+
+# Kill the job (replace <PID> with actual PID)
+jobctl kill <PID>
+
+# Verify it's gone
+jobs
+
+# ============================================================
+# SECTION 6: Testing Auto-Restart (Advanced)
+# ============================================================
+
+# Start a job that will "crash" with auto-restart
+# The 'c' flag causes testbg to crash halfway through
+runbg -r testbg 30 c
+
+# It should crash after ~15 iterations
+# Wait for it to crash
+sleep 200
+
+# Check if restart count increased
+jobs
+
+# ============================================================
+# SECTION 7: Long-Running Background Services
+# ============================================================
+
+# Simulate a long-running background service
+runbg -r testbg 1000
+
+# List it
+jobs
+
+# The job will keep running in the background
+# You can continue using the shell normally
+
+# Try running other commands while the background job runs
+ls
+echo "Background job is running!"
+jobs
+
+# ============================================================
+# SECTION 8: Cleanup
+# ============================================================
+
+# List all current jobs
+jobs
+
+# Kill all jobs one by one
+# jobctl kill <PID1>
+# jobctl kill <PID2>
+# ... and so on
+
+# Verify all jobs are gone
+jobs
+
+# ============================================================
+# ADDITIONAL NOTES:
+# ============================================================
+# 
+# - runbg runs a command in the background
+# - runbg -r enables auto-restart if the process crashes
+# - jobs shows all background jobs with their state
+# - jobctl enable/disable controls auto-restart
+# - jobctl kill terminates a background job
+# 
+# Background job states:
+#   running  - Job is currently executing
+#   sleeping - Job is sleeping/waiting
+#   exited   - Job has terminated
+# 
+# The testbg program:
+#   testbg [iterations] [c]
+#     iterations: how many times to loop (default 100)
+#     c: crash mode - exits halfway through
+# 
+# ============================================================

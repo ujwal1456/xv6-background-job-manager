@@ -1,0 +1,20 @@
+# Build files
+*.o
+*.d
+*.asm
+*.sym
+
+# OS images / binaries
+*.img
+kernel
+bootblock
+
+# Mac junk files
+._*
+.DS_Store
+
+# VS Code (optional)
+.vscode/
+
+# Logs / temp
+*.log

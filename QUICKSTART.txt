@@ -1,0 +1,94 @@
+═══════════════════════════════════════════════════════════════════════════════
+xv6 BACKGROUND JOB MANAGER - QUICK START (Copy & Paste Commands)
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 1: BUILD (Run on host machine)
+═══════════════════════════════════════════════════════════════════════════════
+cd /home/pratheek_81/Downloads/xv6-public
+make clean
+make
+make qemu-nox
+
+
+STEP 2: BASIC TEST (Run inside xv6 after boot)
+═══════════════════════════════════════════════════════════════════════════════
+runbg testbg 30
+jobs
+sleep 200
+jobs
+
+
+STEP 3: AUTO-RESTART TEST
+═══════════════════════════════════════════════════════════════════════════════
+runbg -r testbg 50
+jobs
+sleep 300
+jobs
+
+
+STEP 4: JOB CONTROL TEST (Replace 4 with actual PID from jobs output)
+═══════════════════════════════════════════════════════════════════════════════
+runbg testbg 100
+jobs
+jobctl enable 4
+jobs
+jobctl disable 4
+jobs
+jobctl kill 4
+jobs
+
+
+STEP 5: MULTIPLE JOBS TEST
+═══════════════════════════════════════════════════════════════════════════════
+runbg testbg 40
+runbg -r testbg 50
+runbg testbg 30
+jobs
+sleep 300
+jobs
+
+
+STEP 6: CRASH & RESTART TEST
+═══════════════════════════════════════════════════════════════════════════════
+runbg -r testbg 30 c
+sleep 250
+jobs
+
+
+═══════════════════════════════════════════════════════════════════════════════
+QUICK COMMAND SUMMARY
+═══════════════════════════════════════════════════════════════════════════════
+
+runbg command [args]              # Run in background (no restart)
+runbg -r command [args]           # Run in background (with auto-restart)
+jobs                              # List all background jobs
+jobctl enable <pid>               # Enable auto-restart for job
+jobctl disable <pid>              # Disable auto-restart for job
+jobctl kill <pid>                 # Kill a background job
+
+
+═══════════════════════════════════════════════════════════════════════════════
+EXPECTED OUTPUT EXAMPLES
+═══════════════════════════════════════════════════════════════════════════════
+
+$ runbg testbg 50
+[Background job started] PID=4 AutoRestart=no
+
+$ jobs
+PID    STATE      AUTO  RESTARTS  NAME
+-----  ---------  ----  --------  ----------------
+4      running    0     0         testbg
+
+$ runbg -r testbg 100
+[Background job started] PID=5 AutoRestart=yes
+
+$ jobs
+PID    STATE      AUTO  RESTARTS  NAME
+-----  ---------  ----  --------  ----------------
+4      running    0     0         testbg
+5      running    1     0         testbg
+
+
+═══════════════════════════════════════════════════════════════════════════════
+EXIT xv6: Press Ctrl+A then X
+═══════════════════════════════════════════════════════════════════════════════
